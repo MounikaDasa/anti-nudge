@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anti-Nudge Shop – a demo of ethical design | Mounika Dasa</title>
+<meta name="description" content="A demonstration online store that avoids dark patterns, with honest price history, budget pockets and a cooling-off checkout. A cognitive science project by Mounika Dasa.">
+<meta name="author" content="Mounika Dasa">
+<link rel="canonical" href="https://mounikadasa.github.io/anti-nudge/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Anti-Nudge Shop – a demo of ethical design">
+<meta property="og:description" content="A demonstration online store that avoids dark patterns, with honest price history, budget pockets and a cooling-off checkout. A cognitive science project by Mounika Dasa.">
+<meta property="og:url" content="https://mounikadasa.github.io/anti-nudge/">
+<meta name="twitter:card" content="summary">
+<style>
+:root{--bg:#f7f5f0;--surface:#fff;--text:#1d2420;--muted:#66706a;--line:#e3dfd5;--accent:#2f7d6d;--accent-ink:#fff;--warn:#b4472a;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121815;--surface:#1b231f;--text:#eef2ee;--muted:#98a39c;--line:#2d3731;--accent:#5cc4ae;--accent-ink:#0e1512;--warn:#ef8a6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121815;--surface:#1b231f;--text:#eef2ee;--muted:#98a39c;--line:#2d3731;--accent:#5cc4ae;--accent-ink:#0e1512;--warn:#ef8a6b;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,48px)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;height:60px}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.2rem;text-decoration:none;color:inherit;margin-right:auto}
+.logo span{color:var(--accent)}
+.nav a.l{color:var(--muted);text-decoration:none;font-size:.92rem}
+.nav a.l:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:99px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-weight:600;font-size:.92rem}
+.btn:hover{border-color:var(--accent)}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:none;padding:7px 14px;cursor:pointer;font-size:.85rem;font-weight:600;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.hero{padding:44px 0 20px}
+.hero h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);line-height:1.1;margin:0 0 10px;max-width:18ch}
+.hero p{color:var(--muted);max-width:60ch;margin:0 0 16px}
+.typnote{display:none;background:color-mix(in srgb,var(--warn) 14%,var(--surface));border:1px solid var(--warn);border-radius:12px;padding:12px 16px;margin:12px 0;font-size:.9rem}
+.typical .typnote{display:block}
+section{padding:36px 0 8px}
+h2{font-family:var(--serif);font-size:1.7rem;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.tile{height:130px;display:grid;place-items:center;font-family:var(--serif);font-size:3rem;color:#fff;position:relative}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{margin:0;font-size:1.05rem}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.price b{font-size:1.3rem}
+.price s{color:var(--muted)}
+.vs{font-size:.82rem;color:var(--muted)}
+.vs.good{color:var(--accent)}.vs.high{color:var(--warn)}
+.spark{width:100%;height:36px}
+.row{display:flex;gap:8px;margin-top:auto}
+.row .btn{flex:1;padding:8px 10px;font-size:.85rem}
+.nudge{display:none;background:var(--warn);color:#fff;padding:2px 9px;border-radius:6px;font-size:.74rem;font-weight:700;width:fit-content}
+s.nudge{background:none;color:var(--muted);padding:0;font-weight:400;font-size:.95rem}
+.typical .nudge{display:inline-block}
+.pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.pk .card{padding:16px;gap:8px}
+.pk h3{margin:0;font-size:1.05rem}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.pk label{font-size:.8rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.pk input{width:100px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.small{font-size:.82rem;color:var(--muted)}
+.pr{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pr .card{padding:18px}
+.pr h3{margin:0 0 4px;font-size:1.02rem}
+.pr p{margin:0;color:var(--muted);font-size:.9rem}
+.pr em{color:var(--accent);font-style:normal;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:.88rem}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.on{display:flex}
+.ov.side{justify-content:flex-end;padding:0;align-items:stretch}
+.pan{background:var(--bg);border:1px solid var(--line);border-radius:18px;max-width:640px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.side .pan{border-radius:0;max-width:420px;max-height:none;height:100%}
+.pan h3{font-family:var(--serif);margin:0 0 6px;font-size:1.4rem}
+.x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.stats div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;font-size:.8rem;color:var(--muted)}
+.stats b{display:block;color:var(--text);font-size:1rem}
+.line{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.93rem;align-items:center}
+.line select{padding:4px 6px;border-radius:8px;border:1px solid var(--line);background:var(--surface);max-width:130px}
+.qty button{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.warn{color:var(--warn);font-size:.85rem;margin:6px 0}
+.ok{color:var(--accent);font-size:.85rem;margin:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.two .btn{padding:12px}
+.up{background:color-mix(in srgb,var(--warn) 12%,var(--surface));border:1px solid var(--warn);border-radius:10px;padding:10px 12px;margin:10px 0;font-size:.88rem}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--text);color:var(--bg);padding:11px 18px;border-radius:99px;opacity:0;transition:.3s;z-index:60;pointer-events:none;font-size:.9rem;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+@media (max-width:640px){.nav a.l{display:none}.stats{grid-template-columns:repeat(2,1fr)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="logo" href="#top">Anti-Nudge <span>Shop</span></a>
+  <a class="l" href="#shop">Shop</a><a class="l" href="#pockets">Pockets</a><a class="l" href="#principles">Principles</a>
+  <button class="btn p" id="cartBtn">Cart (<span id="cc">0</span>)</button>
+</div></header>
+
+<main class="wrap" id="top">
+  <div class="hero">
+    <h1>Shop without being steered.</h1>
+    <p>A demo store built on cognitive science: honest price history, spending pockets you set beforehand, and a checkout that gives you room to think. Nothing here is a real purchase.</p>
+    <div class="seg" role="group" aria-label="Compare stores"><button id="mA" class="on">Anti-Nudge</button><button id="mT">Typical store</button></div>
+    <div class="typnote"><b>Typical-store view.</b> The highlighted items are common dark patterns: fake scarcity, social pressure, inflated “was” prices, countdown timers, pre-ticked add-ons and confirmshaming. Anti-Nudge removes all of them.</div>
+  </div>
+
+  <section id="shop"><h2>Shop</h2><p class="sub">Every price comes with its real 90-day history. No made-up discounts.</p><div class="grid" id="grid"></div></section>
+
+  <section id="pockets"><h2>Payment pockets</h2><p class="sub">Decide how much each area of your life gets this month, before you shop. Your cart shows the effect live.</p><div class="pk" id="pk"></div></section>
+
+  <section id="principles"><h2>Design principles</h2><p class="sub">What the interface does, and the cognitive bias it respects.</p>
+    <div class="pr">
+      <div class="card"><em>Anchoring</em><h3>Honest price history</h3><p>A fake “was” price shifts how a price feels. We show what it really cost, day by day.</p></div>
+      <div class="card"><em>Scarcity heuristic</em><h3>No false urgency</h3><p>Timers and “only 2 left” push fast, low-thought choices. None here.</p></div>
+      <div class="card"><em>Mental accounting</em><h3>Pockets set in advance</h3><p>We use the habit of dividing money into buckets to protect your plans.</p></div>
+      <div class="card"><em>Framing</em><h3>Neutral choices</h3><p>Equal-weight buttons, no guilt-trip wording, and every extra is off by default.</p></div>
+      <div class="card"><em>Drip pricing</em><h3>Costs up front</h3><p>Delivery and totals are visible before the final step.</p></div>
+      <div class="card"><em>Impulsivity</em><h3>Room to pause</h3><p>“Save for 24 hours” is as easy as “Confirm”. Sleeping on it is a feature.</p></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">A front-end demonstration of ethical design by Mounika Dasa, from an Applied Cognitive Science project at IIT Kanpur. Prices, products and orders are fictional. <a href="https://mounikadasa.github.io/" style="color:var(--accent)">Back to my portfolio</a></div></footer>
+
+<div class="ov side" id="ovCart"><div class="pan" id="cartPan"></div></div>
+<div class="ov" id="ovHist"><div class="pan" id="histPan"></div></div>
+<div class="ov" id="ovOut"><div class="pan" id="outPan"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+var R=function(n){return '₹'+Math.round(n).toLocaleString('en-IN')};
+var $=function(i){return document.getElementById(i)};
+var PK=[{id:'ess',n:'Essentials',limit:12000,spent:7450,c:'#2f7d6d'},{id:'learn',n:'Learning',limit:3000,spent:1200,c:'#4a5fa8'},{id:'fun',n:'Fun',limit:4000,spent:2100,c:'#c8501e'},{id:'gift',n:'Gifts',limit:2000,spent:300,c:'#8f3a5a'}];
+var P=[
+{id:1,n:'Wireless headphones',p:2499,b:2800,pk:'learn',h:200,s:3},
+{id:2,n:'Everyday backpack',p:1799,b:1750,pk:'ess',h:30,s:5},
+{id:3,n:'Steel water bottle',p:649,b:700,pk:'ess',h:170,s:7},
+{id:4,n:'Dot-grid notebook',p:299,b:299,pk:'learn',h:260,s:11},
+{id:5,n:'Desk lamp',p:1299,b:1550,pk:'ess',h:45,s:13},
+{id:6,n:'Running shoes',p:3499,b:3300,pk:'fun',h:340,s:17}];
+P.forEach(function(x){var a=[],s=x.s;for(var i=0;i<90;i++){s=(s*9301+49297)%233280;a.push(Math.round(x.b*(1+.07*Math.sin(i/11+x.s)+(s/233280-.5)*.08)))}a[89]=x.p;x.hist=a;
+  x.avg=a.reduce(function(m,v){return m+v},0)/90;x.min=Math.min.apply(null,a);x.max=Math.max.apply(null,a)});
+var cart=[],typical=false;
+function pk(id){return PK.filter(function(p){return p.id===id})[0]}
+function pts(a,w,h,mn,mx){return a.map(function(v,i){return (i*w/(a.length-1)).toFixed(1)+','+(h-(v-mn)/(mx-mn||1)*h).toFixed(1)}).join(' ')}
+function verdict(x){var d=(x.p-x.avg)/x.avg*100;if(Math.abs(d)<2)return ['In line with its 90-day average','']; return d<0?[Math.abs(d).toFixed(0)+'% below its 90-day average','good']:[d.toFixed(0)+'% above its 90-day average','high']}
+function shop(){
+  $('grid').innerHTML=P.map(function(x){var v=verdict(x);
+    return '<div class="card"><div class="tile" style="background:linear-gradient(135deg,hsl('+x.h+',55%,42%),hsl('+(x.h+40)+',55%,28%))">'+x.n.charAt(0)+'</div><div class="cb"><h3>'+x.n+'</h3>'+
+    '<div class="price"><b>'+R(x.p)+'</b><s class="nudge">'+R(x.p*1.4)+'</s></div>'+
+    '<span class="nudge">Only 2 left!</span><span class="nudge">23 people are viewing this</span><span class="nudge">Deal ends in <span class="cd">04:59</span></span>'+
+    '<div class="vs '+v[1]+'">'+v[0]+'</div>'+
+    '<svg class="spark" viewBox="0 0 200 36" preserveAspectRatio="none" aria-hidden="true"><polyline fill="none" stroke="var(--accent)" stroke-width="2" points="'+pts(x.hist,200,34,x.min,x.max)+'"/></svg>'+
+    '<div class="row"><button class="btn" data-h="'+x.id+'">Price history</button><button class="btn p" data-a="'+x.id+'">Add to cart</button></div></div></div>'}).join('');
+}
+function inCart(id){return cart.reduce(function(m,i){return i.pk===id?m+i.q*pr(i.id):m},0)}
+function pr(id){return P.filter(function(x){return x.id===id})[0].p}
+function pockets(){
+  $('pk').innerHTML=PK.map(function(k){var c=inCart(k.id),a=k.spent/k.limit*100,b=c/k.limit*100,over=k.spent+c>k.limit;
+    return '<div class="card"><h3>'+k.n+'</h3><div class="bar" role="img" aria-label="'+k.n+' pocket usage"><i style="width:'+Math.min(a,100)+'%;background:'+k.c+'"></i><i style="width:'+Math.max(0,Math.min(b,100-a))+'%;background:'+k.c+';opacity:.45"></i></div>'+
+    '<div class="small">'+R(k.spent)+' spent'+(c?' + '+R(c)+' in cart':'')+' of '+R(k.limit)+'</div>'+
+    '<div class="'+(over?'warn':'ok')+'">'+(over?R(k.spent+c-k.limit)+' over this pocket':R(k.limit-k.spent-c)+' left')+'</div>'+
+    '<label>Monthly limit <input type="number" min="0" step="100" value="'+k.limit+'" data-l="'+k.id+'"></label></div>'}).join('');
+}
+function cartUI(){
+  $('cc').textContent=cart.reduce(function(m,i){return m+i.q},0);
+  var h='<button class="x" data-close aria-label="Close">×</button><h3>Your cart</h3>';
+  if(!cart.length)h+='<p class="sub">Nothing here yet. Take your time.</p>';
+  else{
+    if(typical)h+='<div class="up">Your cart is reserved for <b class="cd">04:59</b> only!</div>';
+    h+=cart.map(function(i){var x=P.filter(function(p){return p.id===i.id})[0];
+      return '<div class="line"><div><b>'+x.n+'</b><br><span class="small">'+R(x.p)+' each</span></div><div class="qty"><button data-q="'+i.id+'" data-d="-1" aria-label="Fewer">−</button> '+i.q+' <button data-q="'+i.id+'" data-d="1" aria-label="More">+</button></div>'+
+      '<select data-s="'+i.id+'" aria-label="Pocket for '+x.n+'">'+PK.map(function(k){return '<option value="'+k.id+'"'+(k.id===i.pk?' selected':'')+'>'+k.n+'</option>'}).join('')+'</select></div>'}).join('');
+    h+='<h3 style="margin-top:18px;font-size:1.05rem">Pocket impact</h3>'+PK.filter(function(k){return inCart(k.id)}).map(function(k){var o=k.spent+inCart(k.id)-k.limit;
+      return '<div class="'+(o>0?'warn':'ok')+'">'+k.n+': '+(o>0?R(o)+' over the pocket':R(-o)+' left after this cart')+'</div>'}).join('');
+    var t=cart.reduce(function(m,i){return m+i.q*pr(i.id)},0);
+    h+='<div class="line" style="margin-top:12px"><b>Subtotal</b><b>'+R(t)+'</b></div><button class="btn p" style="width:100%;margin-top:14px;padding:12px" data-out>Review order</button>';
+  }
+  $('cartPan').innerHTML=h;pockets();
+}
+function hist(id){var x=P.filter(function(p){return p.id===id})[0],v=verdict(x),W=560,H=200,y=H-(x.avg-x.min)/(x.max-x.min||1)*H;
+  $('histPan').innerHTML='<button class="x" data-close aria-label="Close">×</button><h3>'+x.n+'</h3><div class="'+(v[1]==='high'?'warn':'ok')+'">Today’s price is '+R(x.p)+', '+v[0].toLowerCase()+'.</div>'+
+  '<svg viewBox="-4 -8 '+(W+8)+' '+(H+16)+'" style="width:100%;height:auto;margin-top:8px" role="img" aria-label="Price over the last 90 days"><polygon fill="var(--accent)" opacity=".12" points="0,'+H+' '+pts(x.hist,W,H,x.min,x.max)+' '+W+','+H+'"/><polyline fill="none" stroke="var(--accent)" stroke-width="2.5" points="'+pts(x.hist,W,H,x.min,x.max)+'"/>'+
+  '<line x1="0" x2="'+W+'" y1="'+y.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="var(--muted)" stroke-dasharray="5 5"/><circle cx="'+W+'" cy="'+(H-(x.p-x.min)/(x.max-x.min||1)*H).toFixed(1)+'" r="5" fill="var(--accent)"/></svg>'+
+  '<div class="small" style="display:flex;justify-content:space-between"><span>90 days ago</span><span>Today</span></div>'+
+  '<div class="stats"><div><b>'+R(x.min)+'</b>Lowest</div><div><b>'+R(x.avg)+'</b>Average</div><div><b>'+R(x.max)+'</b>Highest</div><div><b>'+R(x.p)+'</b>Today</div></div>'+
+  '<p class="small">The dashed line is the 90-day average. We never show a “was” price that the product didn’t really sell at.</p>';
+  $('ovHist').classList.add('on');
+}
+function out(){
+  var t=cart.reduce(function(m,i){return m+i.q*pr(i.id)},0),d=t>=999?0:49,h='<button class="x" data-close aria-label="Close">×</button><h3>Review your order</h3>'+
+  '<p class="sub">Everything you’ll pay, before you decide.</p>'+cart.map(function(i){var x=P.filter(function(p){return p.id===i.id})[0];return '<div class="line"><span>'+x.n+' × '+i.q+'</span><span>'+R(x.p*i.q)+'</span></div>'}).join('')+
+  '<div class="line"><span>Delivery'+(d?'':' (free above ₹999)')+'</span><span>'+R(d)+'</span></div><div class="line"><b>Total</b><b>'+R(t+d)+'</b></div>';
+  PK.filter(function(k){return inCart(k.id)}).forEach(function(k){var o=k.spent+inCart(k.id)-k.limit;h+='<div class="'+(o>0?'warn':'ok')+'">'+k.n+': '+(o>0?'this goes '+R(o)+' over your pocket.':'within your pocket.')+'</div>'});
+  if(typical){h+='<div class="up"><label><input type="checkbox" checked> Add protection plan for ₹499</label><br><span class="nudge" style="display:inline-block;margin-top:6px">Only 2 left! Order within <span class="cd">04:59</span></span></div>'+
+    '<button class="btn p" style="width:100%;padding:14px;font-size:1.05rem" data-buy>Buy now</button><p class="small" style="text-align:center"><a href="#" data-save>No thanks, I’d rather pay full price</a></p>'}
+  else h+='<p class="small" style="margin-top:12px">Take a moment: is this something you planned to buy? Both choices below are equally easy.</p><div class="two"><button class="btn p" data-buy>Confirm purchase</button><button class="btn" data-save>Save for 24 hours</button></div>';
+  $('outPan').innerHTML=h;$('ovCart').classList.remove('on');$('ovOut').classList.add('on');
+}
+function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){t.classList.remove('on')},2800)}
+function closeAll(){['ovCart','ovHist','ovOut'].forEach(function(i){$(i).classList.remove('on')})}
+document.addEventListener('click',function(e){
+  var t=e.target,a=t.closest('[data-a]'),hh=t.closest('[data-h]'),q=t.closest('[data-q]');
+  if(a){var id=+a.dataset.a,f=cart.filter(function(i){return i.id===id})[0];if(f)f.q++;else cart.push({id:id,q:1,pk:P.filter(function(p){return p.id===id})[0].pk});cartUI();toast('Added to your cart');return}
+  if(hh){hist(+hh.dataset.h);return}
+  if(q){var it=cart.filter(function(i){return i.id===+q.dataset.q})[0];it.q+=+q.dataset.d;if(it.q<1)cart.splice(cart.indexOf(it),1);cartUI();return}
+  if(t.closest('#cartBtn')){cartUI();$('ovCart').classList.add('on');return}
+  if(t.closest('[data-out]')){out();return}
+  if(t.closest('[data-buy]')){cart.forEach(function(i){pk(i.pk).spent+=i.q*pr(i.id)});cart=[];closeAll();cartUI();toast('Order placed (demo only)');return}
+  if(t.closest('[data-save]')){e.preventDefault();closeAll();toast('Saved. We’ll remind you tomorrow (demo)');return}
+  if(t.closest('[data-close]')||t.classList.contains('ov')){closeAll()}
+});
+document.addEventListener('change',function(e){var t=e.target;
+  if(t.dataset.s){cart.filter(function(i){return i.id===+t.dataset.s})[0].pk=t.value;cartUI()}
+  if(t.dataset.l){pk(t.dataset.l).limit=Math.max(1,+t.value||1);cartUI()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeAll()});
+function mode(ty){typical=ty;document.body.classList.toggle('typical',ty);$('mA').classList.toggle('on',!ty);$('mT').classList.toggle('on',ty);cartUI()}
+$('mA').onclick=function(){mode(false)};$('mT').onclick=function(){mode(true)};
+var sec=299;setInterval(function(){sec=sec>0?sec-1:299;var s=('0'+Math.floor(sec/60)).slice(-2)+':'+('0'+sec%60).slice(-2);[].forEach.call(document.querySelectorAll('.cd'),function(n){n.textContent=s})},1000);
+shop();cartUI();
+})();
+</script>
+</body>
+</html>
